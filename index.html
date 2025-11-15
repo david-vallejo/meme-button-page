@@ -5,41 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Random Meme App</title>
   <!-- Bootstrap CSS via CDN -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-    integrity="sha384-c5OSbZD3sU6DgKTVcNEpKPUwnbqtdDpxzZrz3ogYdpZGysM6gIKXNoUr3H9ng9GA"
-    crossorigin="anonymous"
-  >
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-c5OSbZD3sU6DgKTVcNEpKPUwnbqtdDpxzZrz3ogYdpZGysM6gIKXNoUr3H9ng9GA" crossorigin="anonymous">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="bg-light">
   <div class="container py-5 text-center">
     <h1 class="mb-4">Random Meme Generator</h1>
     <button id="memeButton" class="btn btn-primary btn-lg mb-4">Get Meme!</button>
     <div>
-      <img id="memeImage" class="img-fluid rounded" alt="Your meme will appear here." style="max-height:500px;">
+      <img id="memeImage" class="img-fluid rounded" alt="Your meme will appear here.">
     </div>
   </div>
-
   <!-- JavaScript -->
-  <script>
-    async function fetchMeme() {
-      try {
-        const response = await fetch('https://meme-api.com/gimme');
-        const data = await response.json();
-        // Set the image src to the returned URL
-        document.getElementById('memeImage').src = data.url;
-      } catch (error) {
-        console.error('Error fetching meme:', error);
-        alert('Sorry, an error occurred while fetching a meme.');
-      }
-    }
-
-    // Attach event listener to the button
-    document.getElementById('memeButton').addEventListener('click', fetchMeme);
-
-    // Optionally fetch a meme on page load
-    // fetchMeme();
-  </script>
+  <script src="js/script.js"></script>
 </body>
 </html>
